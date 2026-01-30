@@ -1,36 +1,237 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mouridisme.SN
 
-## Getting Started
+Portail officiel dédié au Mouridisme, une confrérie islamique fondée par Cheikh Ahmadou Bamba Mbacké. Ce site offre une ressource complète pour découvrir l'histoire, les enseignements, la spiritualité et la culture de la confrérie mouride au Sénégal.
 
-First, run the development server:
+## Technologies
+
+- **Framework** : Next.js 16 (App Router)
+- **UI** : React 19, Tailwind CSS 4, shadcn/ui, Framer Motion
+- **Base de données** : Supabase (PostgreSQL)
+- **Formulaires** : React Hook Form + Zod
+- **État serveur** : TanStack React Query
+- **Langages** : TypeScript, CSS
+
+## Prérequis
+
+- Node.js 18.17 ou supérieur
+- npm, yarn ou pnpm
+- Un compte [Supabase](https://supabase.com)
+
+## Installation
+
+1. **Cloner le repository**
+
+```bash
+git clone https://github.com/votre-username/mouridisme-sn.git
+cd mouridisme-sn
+```
+
+2. **Installer les dépendances**
+
+```bash
+npm install
+# ou
+yarn install
+# ou
+pnpm install
+```
+
+3. **Configurer les variables d'environnement**
+
+Créer un fichier `.env.local` à la racine du projet :
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=votre_url_supabase
+NEXT_PUBLIC_SUPABASE_ANON_KEY=votre_clé_anon_supabase
+```
+
+4. **Configurer la base de données Supabase**
+
+Exécuter les scripts SQL dans l'ordre suivant via l'éditeur SQL de Supabase :
+
+```bash
+# 1. Créer le schéma
+supabase/schema.sql
+
+# 2. Configurer les politiques de sécurité (RLS)
+supabase/policies.sql
+
+# 3. Insérer les données initiales
+supabase/seed.sql
+```
+
+5. **Lancer le serveur de développement**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts disponibles
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Commande | Description |
+|----------|-------------|
+| `npm run dev` | Lance le serveur de développement |
+| `npm run build` | Compile l'application pour la production |
+| `npm run start` | Lance le serveur de production |
+| `npm run lint` | Vérifie le code avec ESLint |
 
-## Learn More
+## Structure du projet
 
-To learn more about Next.js, take a look at the following resources:
+```
+mouridisme-sn/
+├── src/
+│   ├── app/                    # Routes Next.js (App Router)
+│   │   ├── api/                # Routes API
+│   │   ├── layout.tsx          # Layout racine
+│   │   ├── page.tsx            # Page d'accueil
+│   │   └── globals.css         # Styles globaux
+│   ├── components/
+│   │   ├── home/               # Composants de la page d'accueil
+│   │   ├── layout/             # Header et Footer
+│   │   ├── ui/                 # Composants UI (shadcn/ui)
+│   │   └── shared/             # Providers globaux
+│   ├── hooks/                  # Hooks React personnalisés
+│   ├── lib/
+│   │   ├── supabase/           # Configuration Supabase
+│   │   ├── constants.ts        # Constantes et navigation
+│   │   └── utils.ts            # Fonctions utilitaires
+│   ├── services/               # Services d'accès aux données
+│   ├── types/                  # Types TypeScript
+│   └── validations/            # Schémas de validation Zod
+├── supabase/
+│   ├── schema.sql              # Schéma de la base de données
+│   ├── seed.sql                # Données initiales
+│   └── policies.sql            # Politiques de sécurité RLS
+├── public/
+│   └── images/                 # Images statiques
+└── package.json
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Fonctionnalités
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Pages publiques
 
-## Deploy on Vercel
+- **Accueil** - Présentation du mouridisme avec les sections Hero, Khalifes, Articles, Khassidas et Événements
+- **Khalifes** (`/khalifes`) - Histoire et biographies des guides spirituels
+- **Articles** (`/articles`) - Blog avec catégories, recherche et pagination
+- **Khassidas** (`/khassidas`) - Poèmes et hymnes islamiques avec support PDF et audio
+- **Bibliothèque** (`/bibliotheque`) - Livres, PDF et interprétations téléchargeables
+- **À propos** (`/a-propos`) - Présentation de la confrérie
+- **Contact** (`/contact`) - Formulaire de contact
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Fonctionnalités techniques
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Mode sombre/clair
+- Design responsive (mobile-first)
+- Compteur de vues pour les articles
+- Suivi des téléchargements pour la bibliothèque
+- Validation des formulaires côté client
+- Gestion d'état serveur avec React Query
+- Animations fluides avec Framer Motion
+
+## Base de données
+
+### Tables principales
+
+| Table | Description |
+|-------|-------------|
+| `khalifes` | Guides spirituels et successeurs |
+| `articles` | Articles et actualités |
+| `categories` | Catégories d'articles |
+| `tags` | Tags pour les articles |
+| `khassidas` | Poèmes et hymnes islamiques |
+| `events` | Événements et célébrations |
+| `bibliotheque` | Livres et documents |
+| `contacts` | Messages du formulaire de contact |
+| `media` | Fichiers médias uploadés |
+
+## Services
+
+Les services (`src/services/`) fournissent l'accès aux données :
+
+- `articles.service.ts` - CRUD articles avec pagination et filtres
+- `khalifes.service.ts` - Gestion des khalifes
+- `khassidas.service.ts` - Gestion des khassidas
+- `events.service.ts` - Gestion des événements
+- `bibliotheque.service.ts` - Gestion de la bibliothèque
+- `categories.service.ts` - Catégories et tags
+- `contact.service.ts` - Soumission et gestion des contacts
+- `media.service.ts` - Upload et gestion des fichiers
+
+## Hooks personnalisés
+
+Les hooks (`src/hooks/`) utilisent React Query :
+
+- `useArticles` - Requêtes et mutations pour les articles
+- `useKhalifes` - Requêtes et mutations pour les khalifes
+- `useKhassidas` - Requêtes et mutations pour les khassidas
+- `useEvents` - Requêtes et mutations pour les événements
+- `useCategories` - Requêtes pour catégories et tags
+- `useAuth` - Contexte d'authentification
+
+## Thème et couleurs
+
+Le design utilise une palette inspirée de l'Afrique et de l'Islam :
+
+| Couleur | Code | Usage |
+|---------|------|-------|
+| Mouride Green | `#0D5C4C` | Couleur principale |
+| Mouride Teal | `#14B8A6` | Accents |
+| Mouride Gold | `#C9A227` | Éléments dorés |
+| Mouride Sand | `#D4A574` | Tons terre |
+| Mouride Cream | `#F5F0E8` | Arrière-plans clairs |
+
+## Polices
+
+- **Outfit** - Police sans-serif principale
+- **Amiri** - Police serif pour le contenu arabe/spirituel
+
+## Déploiement
+
+### Vercel (recommandé)
+
+1. Connecter le repository à [Vercel](https://vercel.com)
+2. Configurer les variables d'environnement
+3. Déployer
+
+### Autres plateformes
+
+```bash
+npm run build
+npm run start
+```
+
+## Configuration Supabase
+
+### Storage
+
+Créer un bucket `media` pour les fichiers uploadés avec les permissions appropriées.
+
+### Row Level Security (RLS)
+
+Les politiques RLS sont définies dans `supabase/policies.sql` pour sécuriser l'accès aux données :
+
+- Lecture publique pour le contenu publié
+- Écriture restreinte aux utilisateurs authentifiés (admin)
+
+## Contribution
+
+1. Fork le projet
+2. Créer une branche (`git checkout -b feature/nouvelle-fonctionnalite`)
+3. Commit les changements (`git commit -m 'Ajouter nouvelle fonctionnalité'`)
+4. Push sur la branche (`git push origin feature/nouvelle-fonctionnalite`)
+5. Ouvrir une Pull Request
+
+## Licence
+
+Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
+
+## Contact
+
+Pour toute question ou suggestion, utilisez le formulaire de contact sur le site ou ouvrez une issue sur GitHub.
+
+---
+
+Développé avec amour pour la communauté mouride.
