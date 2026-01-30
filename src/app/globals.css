@@ -1,26 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
 @import "tailwindcss";
+/* @plugin "tailwindcss-animate"; */
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-serif: 'Amiri', serif;
   --font-mono: var(--font-geist-mono);
+
+  /* Custom theme colors */
+  --color-mouride-green: var(--mouride-green);
+  --color-mouride-green-dark: var(--mouride-green-dark);
+  --color-mouride-teal: var(--mouride-teal);
+  --color-mouride-sand: var(--mouride-sand);
+  --color-mouride-gold: var(--mouride-gold);
+  --color-mouride-cream: var(--mouride-cream);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.625rem;
+
+  /* African-Islamic Theme - Light Mode */
+  --mouride-green: #0D5C4C;
+  --mouride-green-dark: #094338;
+  --mouride-teal: #14B8A6;
+  --mouride-sand: #D4A574;
+  --mouride-gold: #C9A227;
+  --mouride-cream: #F5F0E8;
+
+  --background: #FAFAF8;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+  --primary: #0D5C4C;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5F0E8;
+  --secondary-foreground: #0D5C4C;
+  --muted: #F5F0E8;
+  --muted-foreground: #6B7280;
+  --accent: #14B8A6;
+  --accent-foreground: #FFFFFF;
+  --destructive: #DC2626;
+  --border: #E5E2DB;
+  --input: #E5E2DB;
+  --ring: #0D5C4C;
+  --chart-1: #0D5C4C;
+  --chart-2: #14B8A6;
+  --chart-3: #D4A574;
+  --chart-4: #C9A227;
+  --chart-5: #094338;
+  --sidebar: #0D5C4C;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #14B8A6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #094338;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #14B8A6;
+}
+
+.dark {
+  /* African-Islamic Theme - Dark Mode */
+  --background: #0A0F0D;
+  --foreground: #F5F0E8;
+  --card: #121A17;
+  --card-foreground: #F5F0E8;
+  --popover: #121A17;
+  --popover-foreground: #F5F0E8;
+  --primary: #14B8A6;
+  --primary-foreground: #0A0F0D;
+  --secondary: #1A2520;
+  --secondary-foreground: #F5F0E8;
+  --muted: #1A2520;
+  --muted-foreground: #9CA3AF;
+  --accent: #C9A227;
+  --accent-foreground: #0A0F0D;
+  --destructive: #EF4444;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #14B8A6;
+  --chart-1: #14B8A6;
+  --chart-2: #C9A227;
+  --chart-3: #D4A574;
+  --chart-4: #0D5C4C;
+  --chart-5: #F5F0E8;
+  --sidebar: #0A0F0D;
+  --sidebar-foreground: #F5F0E8;
+  --sidebar-primary: #14B8A6;
+  --sidebar-primary-foreground: #0A0F0D;
+  --sidebar-accent: #1A2520;
+  --sidebar-accent-foreground: #F5F0E8;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #14B8A6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-sans font-semibold tracking-tight;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Islamic geometric pattern background */
+.pattern-islamic {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230D5C4C' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dark .pattern-islamic {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314B8A6' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Gradient backgrounds */
+.gradient-mouride {
+  background: linear-gradient(135deg, #0D5C4C 0%, #094338 50%, #0D5C4C 100%);
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, #C9A227 0%, #D4A574 100%);
+}
+
+/* Text gradient */
+.text-gradient-mouride {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-mouride-green via-mouride-teal to-mouride-gold;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-mouride-green/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-mouride-green;
+}
+
+/* Glass effect */
+.glass {
+  @apply bg-white/80 dark:bg-black/50 backdrop-blur-lg;
+}
+
+/* Animations */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(20, 184, 166, 0.6);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Prose styles for articles */
+.prose-mouride {
+  @apply prose prose-lg max-w-none;
+  @apply prose-headings:text-foreground prose-headings:font-semibold;
+  @apply prose-p:text-muted-foreground prose-p:leading-relaxed;
+  @apply prose-a:text-mouride-teal prose-a:no-underline hover:prose-a:underline;
+  @apply prose-strong:text-foreground;
+  @apply prose-blockquote:border-l-mouride-gold prose-blockquote:bg-muted/50 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-lg;
 }
