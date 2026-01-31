@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(npm run build:*)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "mcp__acp__Write",
+      "mcp__acp__Edit"
     ]
   }
 }
