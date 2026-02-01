@@ -118,6 +118,7 @@ mouridisme-sn/
 - **Articles** (`/articles`) - Blog avec catégories, recherche et pagination
 - **Khassidas** (`/khassidas`) - Poèmes et hymnes islamiques avec support PDF et audio
 - **Bibliothèque** (`/bibliotheque`) - Livres, PDF et interprétations téléchargeables
+- **Calendrier** (`/calendrier`) - Calendrier Hégirien avec conversion de dates et compte à rebours des événements mourides
 - **À propos** (`/a-propos`) - Présentation de la confrérie
 - **Contact** (`/contact`) - Formulaire de contact
 
@@ -130,6 +131,8 @@ mouridisme-sn/
 - Validation des formulaires côté client
 - Gestion d'état serveur avec React Query
 - Animations fluides avec Framer Motion
+- **Calculs de dates Hégiriennes** basés sur `Intl.DateTimeFormat` (Umm al-Qura)
+- **Gestionnaire d'événements dynamique** avec compte à rebours en temps réel
 
 ## Base de données
 
