@@ -21,6 +21,7 @@ export const NAV_LINKS = [
     { href: '/articles', label: 'Articles' },
     { href: '/khalifes', label: 'Khalifes' },
     { href: '/bibliotheque', label: 'Bibliothèque' },
+    { href: '/calendrier', label: 'Calendrier' },
     { href: '/a-propos', label: 'À propos' },
     { href: '/contact', label: 'Contact' },
 ];
@@ -51,3 +52,22 @@ export const CONTACT_INFO = {
     phone: '+221 33 XXX XX XX',
     address: 'Touba, Sénégal',
 };
+
+export interface MourideEvent {
+    name: string;
+    hijriDay: number;
+    hijriMonth: number; // 1-12
+    description: string;
+}
+
+export const MOURIDE_EVENTS: MourideEvent[] = [
+    { name: 'Magal de Porokhane', hijriDay: 6, hijriMonth: 7, description: 'Hommage à Sokhna Mame Diarra Bousso.' }, // Passed in Jan 2026
+    { name: 'Kazu Rajab', hijriDay: 27, hijriMonth: 7, description: 'Naissance de Serigne Fallou Mbacké.' }, // Passed in Jan 2026
+    { name: 'Début du Ramadan', hijriDay: 1, hijriMonth: 9, description: 'Début du mois béni du jeûne et de la révélation du Coran.' },
+    { name: 'Laylatul Qadr', hijriDay: 27, hijriMonth: 9, description: 'Nuit du Destin (Ramadan).' },
+    { name: 'Korité (Aïd el-Fitr)', hijriDay: 1, hijriMonth: 10, description: 'Célébration de la fin du Ramadan.' },
+    { name: 'Tabaski (Aïd el-Kebir)', hijriDay: 10, hijriMonth: 12, description: 'Fête du sacrifice.' },
+    { name: 'Tamkharit', hijriDay: 10, hijriMonth: 1, description: 'Achoura, jour de bienfaits et de partages.' },
+    { name: 'Grand Magal de Touba', hijriDay: 18, hijriMonth: 2, description: 'Départ en exil de Cheikh Ahmadou Bamba.' },
+    { name: 'Gamou (Mawlid)', hijriDay: 12, hijriMonth: 3, description: 'Naissance du Prophète Mouhamed (PSL).' },
+];

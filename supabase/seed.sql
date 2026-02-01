@@ -39,17 +39,37 @@ INSERT INTO khalifes (name, full_name, slug, title, birth_date, death_date, reig
   NULL,
   NULL,
   'Fondateur de la confrérie mouride, Cheikh Ahmadou Bamba est une figure emblématique de l''Islam au Sénégal. Son message de paix, de travail et de dévotion continue d''inspirer des millions de fidèles.',
-  'Cheikh Ahmadou Bamba Mbacké (1853-1927), également connu sous le nom de Serigne Touba ou Khadimou Rassoul (le Serviteur du Prophète), est le fondateur de la confrérie mouride (Mouridiyya) au Sénégal.
+   '### Cheikh Ahmadou Bamba Mbacké (1270 H / 1853 - 1927)
 
-Né à Mbacké Baol, il a consacré sa vie à l''enseignement de l''Islam et à la propagation de la foi. Malgré les persécutions coloniales, incluant des exils au Gabon (1895-1902) et en Mauritanie (1903-1907), il n''a jamais cessé de prêcher la paix et le dialogue.
+**Cheikh Ahmadou Bamba Mbacké** est né aux confins de l’an **1270 de l’Hégire (vers 1853)** dans le Jolof. Issu d''une illustre lignée de savants et de jurisconsultes, il est le fils de **Muhammad (Momar Anta Sali)** et de **Diaratoullâh Maryam Bousso**, une femme d''une piété et d''une pureté morale exemplaires.
 
-Son héritage spirituel comprend des milliers de poèmes (Khassaïdes) et des écrits sur la jurisprudence islamique, la soufisme et la morale. La ville de Touba, qu''il a fondée, est devenue le centre spirituel du mouridisme et accueille chaque année des millions de pèlerins lors du Grand Magal.
+### Une enfance marquée par la sainteté
 
-Ses enseignements principaux :
-- Le travail comme forme d''adoration (Ligééy)
-- La recherche du savoir
-- La patience et la résignation face aux épreuves
-- L''amour du Prophète Muhammad (PSL)',
+Dès son plus jeune âge, Ahmadou Bamba manifesta des qualités intellectuelles et morales hors du commun. Contrairement aux enfants de son âge, il éprouvait une **répugnance innée pour les jeux et les divertissements**. Sa nourrice raconte qu''il ne pleurait jamais, même tenaillé par la faim, et qu''il se réfugiait spontanément dans les lieux de prière. Avant même l''âge de la maturité, il s''imposait des **prières nocturnes** et cherchait la solitude pour méditer, imitant ainsi les anciens pieux dont sa mère lui racontait les histoires.
+
+À l''école coranique, son intelligence étonnait ses maîtres : il assimilait ses leçons avec une rapidité telle qu''il les expliquait ensuite à ses condisciples pour corriger leurs connaissances. Il étudia sous la direction de son père, mais aussi de grands maîtres comme Muhammad Bousso et Samba Toucouleur Ka.
+
+### La quête de la Vérité et l''appel prophétique
+
+Après la mort de son père en **1883**, Cheikh Ahmadou Bamba se consacra exclusivement au culte et à l''enseignement. Bien qu''il ait été initié aux voies mystiques **Qadiriyya, Tijaniyya et Shadhiliyya**, il finit par s''en détacher pour puiser directement aux deux sources premières : le **Coran et la Sunna**.
+
+En l''an **1311 H (1894)**, durant le mois de Ramadan, il reçut une vision du Prophète Muhammad (PPSSL), marquant le début de son **engagement exclusif au service de l''Élu**. C''est à cette époque qu''il fonda le village de **Touba (1887)**, un lieu destiné uniquement à l''adoration de Dieu, loin des tumultes mondains. Ses disciples prirent le nom de **Mourides** (aspirants à Dieu), se distinguant par leur détachement des choses périssables et leur dévouement au travail considéré comme une part du culte.
+
+### Les épreuves et l''exil : le triomphe de la patience
+
+La renommée grandissante du Cheikh et l''adhésion massive des foules suscitèrent l''inquiétude des autorités coloniales françaises, alimentée par les calomnies de jaloux qui l''accusaient d''ambitionner le pouvoir temporel. Pourtant, le Cheikh était indifférent aux richesses terrestres, affirmant : « Dieu me suffit, et je me contente de Lui ».
+
+En **1895**, il fut condamné à l''exil par le Conseil privé à Saint-Louis et déporté au **Gabon** pendant plus de sept ans. Cette période, bien que marquée par des souffrances physiques et morales atroces, fut pour lui une source de promotion spirituelle. En **1903**, peu après son retour, il fut à nouveau exilé, cette fois en **Mauritanie** auprès de Cheikh Sidiyya Baba. Tout au long de ces épreuves, il fit preuve d''une **patience héroïque**, refusant de se venger de ses ennemis et se consacrant à la rédaction de milliers de vers à la gloire de Dieu et de Son Prophète.
+
+### Un modèle d''ascétisme et de générosité
+
+Le Cheikh pratiquait un renoncement total : bien que des richesses immenses affluassent vers lui, il les distribuait instantanément aux pauvres, aux veuves et aux orphelins, ne gardant pour lui que le strict nécessaire. Il n''eut jamais de lit pour dormir, passant ses nuits en prière ou à marcher en récitant le Coran.
+
+Son scrupule était tel qu''il refusait toute nourriture dont la licéité n''était pas certaine, allant jusqu''à jeûner au Gabon en ne consommant que de l''eau pure plutôt que d''utiliser l''argent de la pension coloniale.
+
+### L''héritage spirituel
+
+Cheikh Ahmadou Bamba s''est éteint en **1927** à Diourbel, après avoir été placé en résidence surveillée pendant de nombreuses années. Son héritage repose sur la **revivification de la foi islamique** par l''exemple, l''éducation par le travail et l''amour inconditionnel du Prophète. Il a laissé derrière lui une communauté solidaire, les Mourides, et la cité sainte de Touba, devenue un centre mondial de piété. Sa vie demeure un miracle de dévouement, prouvant que « la victoire appartient à celui qui s''abandonne à Dieu ».',
   1,
   false
 ),
@@ -63,15 +83,41 @@ Ses enseignements principaux :
   '1927',
   '1945',
   'Premier fils et premier successeur de Cheikh Ahmadou Bamba, il a consolidé les fondations de la communauté mouride après le rappel à Dieu du fondateur.',
-  'Serigne Mouhamadou Moustapha Mbacké (1888-1945) fut le premier Khalife Général des Mourides, succédant à son père Cheikh Ahmadou Bamba en 1927.
+  '### Cheikh Mouhammadou Moustapha Mbacké (1888 - 1945)
 
-Durant son khalifat, il a œuvré à :
-- La consolidation de l''organisation de la confrérie
-- Le développement de Touba
-- La préservation des écrits de Cheikh Ahmadou Bamba
-- Le renforcement des liens avec l''administration coloniale
+**Cheikh Mouhammadou Moustapha Mbacké**, le "Preux Chevalier de l’Islam", est né en **1888** à Darou Salam. Fils aîné de Cheikh Ahmadou Bamba et de Sokhna Aminata Lô, il fut le premier Khalife Général des Mourides et le bâtisseur de la cité bénie de Touba.
 
-Il a poursuivi l''œuvre spirituelle de son père tout en adaptant la communauté aux défis de son époque.',
+### Une naissance sous le signe de la science
+
+Son éducation fut confiée à des maîtres d''exception : son oncle Serigne Ndame Abdou Rahmane Lô pour le Coran, et Mame Thierno Birahim Mbacké pour les sciences théologiques. Enfin, c''est son père, le Cheikh en personne, qui guida ses pas dans les arcanes de la mystique. Jamais étudiant ne fut aussi doué ; son excellence et son dévouement firent de lui le légataire désigné pour porter le flambeau.
+
+### L’acte de bravoure : Le transfert à Touba (1927)
+
+En **1927**, lors de la disparition du Fondateur, le jeune successeur fit preuve d''un sang-froid légendaire. Dans un contexte colonial coercitif, il brava l''autorité pour exécuter les dernières volontés de son père. Sans autorisation administrative, il assura le transfert et la sépulture du Cheikh à Touba en toute discrétion, protégeant ainsi la dépouille sacrée.
+
+### Le Rassembleur et l''Unificateur
+
+Succéder à un géant comme Serigne Touba n''était pas sans défis. Cheikh Mouhammadou Moustapha sut éteindre les velléités de dissidence par le dialogue et la fraternité. Il choisit de vénérer ses frères et sœurs, voyant en chacun d’eux l''image de leur père, renforçant ainsi la cohésion de la communauté.
+
+### Le Défi de la Grande Mosquée
+
+La mission suprême confiée par son père fut l''édification de la Grande Mosquée de Touba. Face à un colonisateur qui multipliait les obstacles, il accomplit des prouesses :
+
+*   **Le Rail Diourbel-Touba** : Pour acheminer le matériel lourd, il mobilisa les ressources des Mourides pour poser 50 km de chemin de fer en un temps record.
+*   **La victoire sur l''escroquerie** : Il déjoua avec fermeté les manœuvres d''entrepreneurs malhonnêtes.
+
+Sous son impulsion, Touba devint une métropole avec le premier forage à Ndame et de nombreux villages agricoles (Taïf, Bayla, Naïdé), érigeant le travail productif au rang de sacerdoce (*Ligéey*).
+
+### Un modèle de sagesse et de générosité
+
+Détourné des mondanités, "Amdy" était un travailleur infatigable. Sa sagesse s''étendait au-delà de la confrérie, entretenant des liens étroits avec toutes les familles religieuses. Il fit preuve d''une magnanimité extraordinaire en offrant 500 000 francs pour soutenir la monnaie française en crise.
+
+### Un héritage éternel
+
+Lorsqu''il s''éteignit le **13 juillet 1945**, il laissait une œuvre colossale : les fondations de la Grande Mosquée étaient achevées et le premier **Magal de Touba** (instauré dès 1928) était devenu une tradition indestructible.
+
+> **Le Saviez-vous ?**
+> Il a reçu la **Médaille du Mérite Agricole** pour avoir fait du Baol le premier producteur d''arachide du Sénégal.',
   2,
   false
 ),

@@ -3,9 +3,11 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useKhalife } from '@/hooks/useKhalifes';
-import { ArrowLeft, Calendar, Award, BookOpen, Quote } from 'lucide-react';
+import { ArrowLeft, Calendar, Award, BookOpen, Quote, MapPin, Feather, Hammer } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { notFound } from 'next/navigation';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 interface KhalifeDetailProps {
     slug: string;
@@ -45,7 +47,8 @@ export function KhalifeDetail({ slug }: KhalifeDetailProps) {
     // Protection against null khalife before rendering content
     if (!khalife) return null;
 
-    const isFounder = khalife.order_index === 0;
+    const isFounder = khalife.slug === 'cheikh-ahmadou-bamba';
+    const isMoustapha = khalife.slug === 'serigne-mouhamadou-moustapha';
 
     return (
         <article className="min-h-screen bg-[#F9FAFB] pb-24">
@@ -94,10 +97,15 @@ export function KhalifeDetail({ slug }: KhalifeDetailProps) {
                                 <div className="p-4 bg-white rounded-xl shadow-sm border border-gray-100">
                                     <div className="flex items-center text-mouride-green-dark mb-2">
                                         <Calendar className="h-5 w-5 mr-3 text-mouride-gold" />
-                                        <h3 className="font-bold">Période de Règne</h3>
+                                        <h3 className="font-bold">
+                                            {isFounder ? "Fondation du Mouridisme" : "Période de Règne"}
+                                        </h3>
                                     </div>
                                     <p className="text-gray-600 pl-8">
-                                        {khalife.reign_start ? `${khalife.reign_start} — ${khalife.reign_end || 'De nos jours'}` : 'N/A'}
+                                        {isFounder
+                                            ? "1883"
+                                            : (khalife.reign_start ? `${khalife.reign_start} — ${khalife.reign_end || 'De nos jours'}` : 'N/A')
+                                        }
                                     </p>
                                 </div>
 
@@ -111,6 +119,51 @@ export function KhalifeDetail({ slug }: KhalifeDetailProps) {
                                             {khalife.birth_date && `Né en ${khalife.birth_date}`}
                                             {khalife.death_date && ` • Disparu en ${khalife.death_date}`}
                                         </p>
+                                    </div>
+                                )}
+
+                                {isFounder && (
+                                    <>
+                                        <div className="p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                                            <div className="flex items-center text-mouride-green-dark mb-2">
+                                                <MapPin className="h-5 w-5 mr-3 text-mouride-gold" />
+                                                <h3 className="font-bold">Épreuves & Exil</h3>
+                                            </div>
+                                            <ul className="text-gray-600 pl-8 space-y-1 text-sm">
+                                                <li><span className="font-medium">Gabon :</span> 1895 — 1902</li>
+                                                <li><span className="font-medium">Mauritanie :</span> 1903 — 1907</li>
+                                                <li><span className="font-medium">Diourbel :</span> 1912 — 1927</li>
+                                            </ul>
+                                        </div>
+
+                                        <div className="p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                                            <div className="flex items-center text-mouride-green-dark mb-2">
+                                                <Feather className="h-5 w-5 mr-3 text-mouride-gold" />
+                                                <h3 className="font-bold">Héritage Écrit</h3>
+                                            </div>
+                                            <p className="text-gray-600 pl-8 text-sm">
+                                                Auteur de milliers de Khassidas et d'ouvrages sur la jurisprudence.
+                                            </p>
+                                        </div>
+                                    </>
+                                )}
+
+                                {isMoustapha && (
+                                    <div className="p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                                        <div className="flex items-center text-mouride-green-dark mb-2">
+                                            <Hammer className="h-5 w-5 mr-3 text-mouride-gold" />
+                                            <h3 className="font-bold">Réalisations Majeures</h3>
+                                        </div>
+                                        <ul className="text-gray-600 pl-8 space-y-2 text-sm">
+                                            <li>
+                                                <span className="font-medium block text-mouride-green-dark">Grande Mosquée</span>
+                                                Début des travaux et fondations
+                                            </li>
+                                            <li>
+                                                <span className="font-medium block text-mouride-green-dark">Rail Diourbel-Touba</span>
+                                                50km de chemin de fer
+                                            </li>
+                                        </ul>
                                     </div>
                                 )}
                             </div>
@@ -130,8 +183,8 @@ export function KhalifeDetail({ slug }: KhalifeDetailProps) {
                                     {khalife.full_name || khalife.name}
                                 </h1>
 
-                                <div className="prose prose-lg prose-headings:font-serif prose-headings:text-mouride-green-dark prose-p:text-gray-600 prose-a:text-mouride-teal max-w-none">
-                                    <div className="mb-8">
+                                <div className="prose prose-lg prose-headings:font-serif prose-headings:text-mouride-green-dark prose-p:text-gray-600 prose-a:text-mouride-teal prose-strong:text-mouride-green-dark max-w-none">
+                                    <div className="mb-8 not-prose">
                                         <p className="lead text-xl text-gray-700 font-light border-l-4 border-mouride-gold pl-6 py-2 italic">
                                             {khalife.bio_short}
                                         </p>
@@ -141,7 +194,12 @@ export function KhalifeDetail({ slug }: KhalifeDetailProps) {
                                         <BookOpen className="h-6 w-6 text-mouride-teal" />
                                         Biographie
                                     </h3>
-                                    <div dangerouslySetInnerHTML={{ __html: khalife.bio_full || '<p>Biographie complète à venir...</p>' }} />
+
+                                    <div className="mt-4">
+                                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                            {khalife.bio_full || 'Biographie complète à venir...'}
+                                        </ReactMarkdown>
+                                    </div>
 
                                     {/* Placeholder for future Quotes section if data exists */}
                                     {/* 
