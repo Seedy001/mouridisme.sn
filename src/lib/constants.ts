@@ -30,8 +30,8 @@ export const ADMIN_NAV_LINKS = [
     { href: '/admin', label: 'Dashboard', icon: 'LayoutDashboard' },
     { href: '/admin/articles', label: 'Articles', icon: 'FileText' },
     { href: '/admin/khalifes', label: 'Khalifes', icon: 'Users' },
+    { href: '/admin/evenements', label: 'Événements', icon: 'Calendar' },
     { href: '/admin/categories', label: 'Catégories', icon: 'Tags' },
-    { href: '/admin/medias', label: 'Médias', icon: 'Image' },
     { href: '/admin/contacts', label: 'Messages', icon: 'Mail' },
 ];
 

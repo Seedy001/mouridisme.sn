@@ -66,3 +66,10 @@ export function generateMetaDescription(content: string, maxLength = 160): strin
     .trim();
   return truncateText(plainText, maxLength);
 }
+
+export function formatTime(seconds: number): string {
+  if (!seconds || isNaN(seconds)) return '00:00';
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.floor(seconds % 60);
+  return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+}

@@ -9,8 +9,8 @@ export const articleSchema = z.object({
     cover_image: z.string().url().optional().or(z.literal('')),
     category_id: z.string().uuid().optional().or(z.literal('')),
     author: z.string().optional(),
-    is_published: z.boolean().default(false),
-    is_featured: z.boolean().default(false),
+    is_published: z.boolean(),
+    is_featured: z.boolean(),
 });
 
 export type ArticleSchema = z.infer<typeof articleSchema>;

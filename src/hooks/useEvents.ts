@@ -1,7 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { createClient } from '@/lib/supabase/client';
 import { MOURIDE_EVENTS } from '@/lib/constants';
 import { HIJRI_MONTHS_FR } from '@/lib/hijri';
+import * as eventsService from '@/services/events.service';
+import type { Event } from '@/types/database';
 
 export function useEvents() {
     const supabase = createClient();
@@ -54,4 +56,58 @@ export function useUpcomingEvents(limit: number = 3) {
     const events = data ? data.slice(0, limit) : [];
 
     return { data: events, isLoading, error };
+}
+
+// Admin hooks
+export function useAllEventsAdmin() {
+    return useQuery({
+        queryKey: ['admin', 'events'],
+        queryFn: () => eventsService.getAllEventsAdmin(),
+    });
+}
+
+export function useEventById(id: string) {
+    return useQuery({
+        queryKey: ['admin', 'event', id],
+        queryFn: () => eventsService.getEventById(id),
+        enabled: !!id,
+    });
+}
+
+export function useCreateEvent() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: (event: Partial<Event>) => eventsService.createEvent(event),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['events'] });
+            queryClient.invalidateQueries({ queryKey: ['admin', 'events'] });
+        },
+    });
+}
+
+export function useUpdateEvent() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: ({ id, event }: { id: string; event: Partial<Event> }) =>
+            eventsService.updateEvent(id, event),
+        onSuccess: (_, variables) => {
+            queryClient.invalidateQueries({ queryKey: ['events'] });
+            queryClient.invalidateQueries({ queryKey: ['admin', 'events'] });
+            queryClient.invalidateQueries({ queryKey: ['admin', 'event', variables.id] });
+        },
+    });
+}
+
+export function useDeleteEvent() {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: (id: string) => eventsService.deleteEvent(id),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['events'] });
+            queryClient.invalidateQueries({ queryKey: ['admin', 'events'] });
+        },
+    });
 }

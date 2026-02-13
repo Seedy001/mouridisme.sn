@@ -89,7 +89,7 @@ export function EventsSection() {
 
                     {/* Events List */}
                     <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {events?.map((event, index) => {
+                        {(events as any[])?.map((event: any, index: number) => {
                             const hijri = parseHijriDate(event.hijri_date);
                             return (
                                 <motion.div

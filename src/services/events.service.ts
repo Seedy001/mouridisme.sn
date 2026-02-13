@@ -59,6 +59,31 @@ export async function getEventBySlug(slug: string): Promise<Event | null> {
 }
 
 // Admin functions
+export async function getAllEventsAdmin(): Promise<Event[]> {
+    const { data, error } = await supabase
+        .from('events')
+        .select('*')
+        .order('event_date', { ascending: false });
+
+    if (error) throw error;
+    return data || [];
+}
+
+export async function getEventById(id: string): Promise<Event | null> {
+    const { data, error } = await supabase
+        .from('events')
+        .select('*')
+        .eq('id', id)
+        .single();
+
+    if (error) {
+        if (error.code === 'PGRST116') return null;
+        throw error;
+    }
+
+    return data;
+}
+
 export async function createEvent(event: Partial<Event>): Promise<Event> {
     const { data, error } = await supabase
         .from('events')
