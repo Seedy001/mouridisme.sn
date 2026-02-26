@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
-    name: 'Mouridisme.SN',
+    name: 'Mouridisme.info',
     description: 'Le portail officiel du Mouridisme - Découvrez l\'histoire, les enseignements et la spiritualité de la confrérie mouride fondée par Cheikh Ahmadou Bamba.',
-    url: 'https://mouridisme.sn',
+    url: 'https://mouridisme.info',
     ogImage: '/images/bamba01.jpeg',
     keywords: [
         'mouridisme',
@@ -65,7 +65,7 @@ export const SOCIAL_LINKS = {
 };
 
 export const CONTACT_INFO = {
-    email: 'contact@mouridisme.sn',
+    email: 'contact@mouridisme.info',
     phone: '+221 33 XXX XX XX',
     address: 'Touba, Sénégal',
 };

@@ -95,8 +95,8 @@ export function Footer() {
                         <address className="not-italic text-muted-foreground space-y-3">
                             <p>Dakar, Sénégal</p>
                             <p>
-                                <a href="mailto:contact@mouridisme.sn" className="hover:text-mouride-green transition-colors">
-                                    contact@mouridisme.sn
+                                <a href="mailto:contact@mouridisme.info" className="hover:text-mouride-green transition-colors">
+                                    contact@mouridisme.info
                                 </a>
                             </p>
                             <p>

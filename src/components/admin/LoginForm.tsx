@@ -32,7 +32,7 @@ export function LoginForm() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Administration</CardTitle>
-          <CardDescription>Mouridisme.SN - Panneau d&apos;administration</CardDescription>
+          <CardDescription>Mouridisme.info - Panneau d&apos;administration</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -43,7 +43,7 @@ export function LoginForm() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@mouridisme.sn"
+                placeholder="admin@mouridisme.info"
                 required
               />
             </div>

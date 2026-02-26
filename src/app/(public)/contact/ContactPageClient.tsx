@@ -51,8 +51,8 @@ export default function ContactPageClient() {
                                         <div>
                                             <h4 className="font-semibold text-foreground">Email</h4>
                                             <p className="text-muted-foreground mt-1">
-                                                contact@mouridisme.sn<br />
-                                                support@mouridisme.sn
+                                                contact@mouridisme.info<br />
+                                                support@mouridisme.info
                                             </p>
                                         </div>
                                     </div>
