@@ -22,6 +22,7 @@ export interface Article {
     title: string;
     slug: string;
     excerpt: string | null;
+    social_media_text: string | null;
     content: string;
     cover_image: string | null;
     category_id: string | null;
@@ -142,6 +143,7 @@ export interface ArticleFormData {
     title: string;
     slug: string;
     excerpt?: string;
+    social_media_text?: string;
     content: string;
     cover_image?: string;
     category_id?: string;
