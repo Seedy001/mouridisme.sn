@@ -6,7 +6,12 @@
       "mcp__acp__Write",
       "mcp__acp__Edit",
       "Bash(npx next build)",
-      "Bash(npx shadcn@latest add alert slider --yes)"
+      "Bash(npx shadcn@latest add alert slider --yes)",
+      "WebSearch",
+      "WebFetch(domain:who.is)",
+      "Bash(supabase:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)"
     ]
   }
 }
