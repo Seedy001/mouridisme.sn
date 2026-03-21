@@ -33,7 +33,7 @@ export function KhassidaCard({ khassida }: KhassidaCardProps) {
                             <Feather className="h-5 w-5" />
                         </div>
                         {khassida.category && (
-                            <Badge variant="outline" className="border-mouride-gold/30 text-mouride-gold/80 hover:bg-mouride-gold/5 font-serif tracking-wide">
+                            <Badge variant="outline" className="border-mouride-gold/30 text-mouride-gold/80 hover:bg-mouride-gold/5 tracking-wide">
                                 {khassida.category}
                             </Badge>
                         )}
@@ -41,7 +41,7 @@ export function KhassidaCard({ khassida }: KhassidaCardProps) {
 
                     {/* Titles */}
                     <div className="mb-auto space-y-2">
-                        <h3 className="text-2xl font-serif font-bold text-foreground leading-tight group-hover:text-mouride-gold transition-colors duration-300">
+                        <h3 className="text-2xl font-bold text-foreground leading-tight group-hover:text-mouride-gold transition-colors duration-300">
                             {khassida.title}
                         </h3>
                         <div className="flex items-center gap-2 text-sm text-muted-foreground font-medium">

@@ -66,7 +66,7 @@ export default function KhassidaDetailClient() {
                             <span className="hidden sm:inline">Bibliothèque</span>
                         </Link>
                     </Button>
-                    <h1 className="font-serif font-bold text-lg truncate max-w-[200px] sm:max-w-md">
+                    <h1 className="font-bold text-lg truncate max-w-[200px] sm:max-w-md">
                         {khassida.title}
                     </h1>
                     <div className="flex gap-2">
@@ -104,7 +104,7 @@ export default function KhassidaDetailClient() {
                     {/* Sidebar (Info) */}
                     <div className="lg:col-span-4 xl:col-span-3 space-y-6">
                         <div className="bg-card rounded-xl p-6 shadow-sm border border-border/50">
-                            <h2 className="text-2xl font-serif font-bold mb-2 break-words">{khassida.title}</h2>
+                            <h2 className="text-2xl font-bold mb-2 break-words">{khassida.title}</h2>
                             <p className="text-mouride-gold font-medium mb-4">{khassida.author}</p>
 
                             {khassida.category && (

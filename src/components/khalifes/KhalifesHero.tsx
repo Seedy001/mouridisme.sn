@@ -5,72 +5,123 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 
 export function KhalifesHero() {
-    return (
-        <section className="relative pt-32 pb-32 bg-[#094338] text-white overflow-hidden">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 opacity-10"
-                style={{
-                    backgroundImage: 'url("/images/patterns/islamic-geometric.png")', // Assurez-vous que ce pattern existe ou utilisez une classe CSS
-                    backgroundSize: '300px'
-                }}
-            />
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
 
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#0B5345] to-[#094338] opacity-90" />
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6 },
+    },
+  };
 
-            {/* Animated decorative circles */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-mouride-gold/20 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2 animate-pulse" />
-            <div className="absolute bottom-0 left-0 w-72 h-72 bg-mouride-teal/20 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2" />
+  return (
+    <section className="relative pt-20 pb-16 overflow-hidden bg-background">
+      {/* Animated Grid Background */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-30 dark:opacity-20" />
 
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                {/* Breadcrumb */}
-                <nav className="flex items-center text-sm text-white/70 mb-8 max-w-3xl mx-auto text-center justify-center">
-                    <Link href="/" className="hover:text-mouride-gold transition-colors">
-                        Accueil
-                    </Link>
-                    <ChevronRight className="h-4 w-4 mx-2 text-mouride-gold" />
-                    <span className="text-white font-medium">Khalifes</span>
-                </nav>
+      {/* Enhanced Gradient Orbs */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-mouride-green/25 to-transparent rounded-full blur-3xl animate-pulse" />
+      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-gradient-to-tr from-mouride-teal/15 to-transparent rounded-full blur-3xl" />
+      <div className="absolute top-1/3 -left-32 w-80 h-80 bg-gradient-to-br from-mouride-green/10 to-mouride-teal/10 rounded-full blur-3xl opacity-50" />
 
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="max-w-4xl mx-auto text-center"
-                >
-                    <motion.div
-                        initial={{ scale: 0.9, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ delay: 0.2, duration: 0.5 }}
-                        className="inline-flex items-center justify-center py-1.5 px-4 rounded-full bg-white/10 border border-mouride-gold/30 text-mouride-gold text-sm font-medium backdrop-blur-sm mb-6"
-                    >
-                        <span className="w-2 h-2 rounded-full bg-mouride-gold mr-2 animate-pulse" />
-                        Lignée Spirituelle
-                    </motion.div>
-
-                    <h1 className="text-5xl md:text-7xl font-serif font-bold mb-8 leading-tight">
-                        Les Gardiens du <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-mouride-gold to-yellow-200">
-                            Mouridisme
-                        </span>
-                    </h1>
-
-                    <p className="text-xl text-gray-200 leading-relaxed max-w-2xl mx-auto font-light">
-                        Explorez la chaîne ininterrompue des guides suprêmes qui perpétuent
-                        l'héritage lumineux de <span className="font-medium text-white">Cheikh Ahmadou Bamba</span> à travers les générations.
-                    </p>
-                </motion.div>
-            </div>
-
-            {/* Scroll Indicator */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="show"
+          className="max-w-5xl mx-auto text-center"
+        >
+          {/* Pill Badge */}
+          <motion.div variants={itemVariants} className="inline-block mb-6">
             <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 1 }}
-                className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 0.1, duration: 0.5, type: 'spring', stiffness: 100 }}
+              className="flex items-center gap-2 bg-mouride-green/10 dark:bg-mouride-green/20 text-mouride-green px-5 py-2.5 rounded-full border border-mouride-green/20 shadow-sm hover:shadow-md transition-shadow duration-300"
             >
-                <div className="w-[1px] h-12 bg-gradient-to-b from-white/0 via-mouride-gold to-white/0" />
+              <motion.div
+                className="w-2 h-2 bg-mouride-green rounded-full"
+                animate={{ scale: [1, 1.3, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              />
+              <span className="text-sm font-semibold tracking-wide">Lignée Spirituelle</span>
             </motion.div>
-        </section>
-    );
+          </motion.div>
+
+          {/* Main Heading */}
+          <motion.div variants={itemVariants} className="mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-foreground mb-2">
+              Les Gardiens du
+            </h1>
+            <motion.h2
+              initial={{ backgroundPosition: '0% center' }}
+              animate={{ backgroundPosition: '200% center' }}
+              transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+              className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight bg-gradient-to-r from-mouride-green via-mouride-teal to-mouride-green bg-clip-text text-transparent bg-size-200 animate-gradient-shift"
+            >
+              Mouridisme
+            </motion.h2>
+          </motion.div>
+
+          {/* Description */}
+          <motion.p
+            variants={itemVariants}
+            className="text-base md:text-lg leading-relaxed text-muted-foreground max-w-3xl mx-auto mb-8"
+          >
+            Explorez la chaîne ininterrompue des guides suprêmes qui perpétuent l&#39;héritage lumineux
+            de <span className="font-semibold text-mouride-green">Cheikh Ahmadou Bamba</span> à
+            travers les générations. Une ligne de sagesse et de dévouement spirituel.
+          </motion.p>
+
+          {/* CTA Button (Optional) */}
+          <motion.div variants={itemVariants} className="flex justify-center gap-4">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-8 py-3 bg-mouride-green text-white rounded-xl font-semibold shadow-lg hover:shadow-xl hover:bg-mouride-green/90 transition-all duration-300"
+            >
+              Découvrir la Lignée
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.05, borderColor: '#18a368' }}
+              whileTap={{ scale: 0.95 }}
+              className="px-8 py-3 border-2 border-mouride-green text-mouride-green rounded-xl font-semibold hover:bg-mouride-green/5 transition-all duration-300"
+            >
+              En Savoir Plus
+            </motion.button>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Enhanced Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.5, duration: 0.6 }}
+        className="absolute bottom-0 left-1/2 transform -translate-x-1/2 flex flex-col items-center"
+      >
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="flex flex-col items-center gap-2"
+        >
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">
+            Scroll
+          </p>
+          <div className="w-[1px] h-8 bg-gradient-to-b from-mouride-green/50 via-mouride-green to-mouride-green/5 rounded-full" />
+        </motion.div>
+      </motion.div>
+    </section>
+  );
 }

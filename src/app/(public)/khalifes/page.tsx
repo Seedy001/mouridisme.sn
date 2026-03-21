@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function KhalifesPage() {
   return (
-    <div className="min-h-screen">
+    <div className="w-full bg-background">
       <KhalifesHero />
       <KhalifesGrid />
       <KhalifesTimeline />

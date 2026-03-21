@@ -37,7 +37,7 @@ export default function ArticleDetailClient() {
   if (!article) {
     return (
       <div className="container mx-auto px-4 py-32 text-center">
-        <h1 className="text-3xl font-serif font-bold mb-4">Article non trouvé</h1>
+        <h1 className="text-3xl font-bold mb-4">Article non trouvé</h1>
         <p className="text-muted-foreground mb-8 text-lg">L&apos;article que vous recherchez n&apos;existe pas ou a été déplacé.</p>
         <Button asChild size="lg" className="rounded-full">
           <Link href="/articles">
@@ -82,7 +82,7 @@ export default function ArticleDetailClient() {
             {/* Excerpt */}
             {article.excerpt && (
               <div className="mb-10 p-6 md:p-8 bg-muted/30 border-l-4 border-mouride-gold rounded-r-xl">
-                <p className="text-xl md:text-2xl text-foreground font-serif italic leading-relaxed">
+                <p className="text-xl md:text-2xl text-foreground italic leading-relaxed">
                   "{article.excerpt}"
                 </p>
               </div>
@@ -90,7 +90,7 @@ export default function ArticleDetailClient() {
 
             {/* Markdown Content */}
             <div className="prose prose-lg md:prose-xl dark:prose-invert max-w-none
-                 prose-headings:font-serif prose-headings:font-bold prose-headings:text-foreground
+                 prose-headings:prose-headings:font-bold prose-headings:text-foreground
                  prose-p:text-muted-foreground prose-p:leading-relaxed
                  prose-a:text-mouride-green prose-a:no-underline hover:prose-a:underline
                  prose-img:rounded-xl prose-img:shadow-lg
@@ -116,7 +116,7 @@ export default function ArticleDetailClient() {
 
             {/* Mobile Share */}
             <div className="lg:hidden flex items-center justify-center gap-4 py-8 border-t border-b border-border my-8">
-              <span className="font-serif font-bold mr-2">Partager cet article :</span>
+              <span className="font-bold mr-2">Partager cet article :</span>
               <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground"><Facebook className="h-5 w-5" /></Button>
               <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground"><Twitter className="h-5 w-5" /></Button>
               <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground"><Linkedin className="h-5 w-5" /></Button>
@@ -130,7 +130,7 @@ export default function ArticleDetailClient() {
         {relatedArticles && relatedArticles.length > 0 && (
           <div className="mt-24 pt-12 border-t border-border">
             <div className="flex items-center justify-between mb-10">
-              <h2 className="text-3xl font-serif font-bold">À lire aussi</h2>
+              <h2 className="text-3xl font-bold">À lire aussi</h2>
               <Link href="/articles" className="text-mouride-green hover:text-mouride-gold font-medium flex items-center transition-colors">
                 Tous les articles <ArrowRight className="ml-2 h-4 w-4" />
               </Link>

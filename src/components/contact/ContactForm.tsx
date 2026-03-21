@@ -64,7 +64,7 @@ export function ContactForm() {
 
     return (
         <div className="bg-card p-8 rounded-2xl shadow-lg border border-border/50">
-            <h3 className="text-2xl font-serif font-bold mb-6">Envoyez-nous un message</h3>
+            <h3 className="text-2xl font-bold mb-6">Envoyez-nous un message</h3>
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                     <FormField

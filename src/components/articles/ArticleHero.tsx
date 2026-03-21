@@ -44,7 +44,7 @@ export function ArticleHero({ article }: ArticleHeroProps) {
                     )}
 
                     {/* Title */}
-                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight mb-6 drop-shadow-lg">
+                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 drop-shadow-lg">
                         {article.title}
                     </h1>
 
