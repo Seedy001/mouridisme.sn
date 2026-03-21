@@ -42,3 +42,4 @@ next-env.d.ts
 
 # IA
 /.claude
+## Optional: Ignore all .env files except for .env.example
