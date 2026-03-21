@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS articles (
   title VARCHAR(255) NOT NULL,
   slug VARCHAR(255) NOT NULL UNIQUE,
   excerpt TEXT,
+  social_media_text TEXT,
   content TEXT NOT NULL,
   cover_image TEXT,
   category_id UUID REFERENCES categories(id) ON DELETE SET NULL,

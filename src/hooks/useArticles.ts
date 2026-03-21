@@ -33,11 +33,12 @@ export function useArticlesByCategory(categorySlug: string, limit = 6) {
     });
 }
 
-export function useArticle(slug: string) {
+export function useArticle(slug: string, initialData?: Article | null) {
     return useQuery({
         queryKey: ['article', slug],
         queryFn: () => articlesService.getArticleBySlug(slug),
         enabled: !!slug,
+        initialData: initialData ?? undefined,
     });
 }
 

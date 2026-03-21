@@ -7,6 +7,7 @@ import { articleSchema, type ArticleSchema } from '@/validations/article.schema'
 import { useCategories } from '@/hooks/useCategories';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { MarkdownEditor } from '@/components/admin/MarkdownEditor';
@@ -44,6 +45,7 @@ export function ArticleForm({ initialData, onSubmit, isLoading }: ArticleFormPro
           title: initialData.title,
           slug: initialData.slug,
           excerpt: initialData.excerpt || '',
+          social_media_text: initialData.social_media_text || '',
           content: initialData.content,
           cover_image: initialData.cover_image || '',
           category_id: initialData.category_id || '',
@@ -59,6 +61,7 @@ export function ArticleForm({ initialData, onSubmit, isLoading }: ArticleFormPro
   });
 
   const title = watch('title');
+  const socialMediaText = watch('social_media_text');
   useEffect(() => {
     if (!initialData && title) {
       setValue('slug', slugify(title));
@@ -83,6 +86,25 @@ export function ArticleForm({ initialData, onSubmit, isLoading }: ArticleFormPro
       <div className="space-y-2">
         <Label htmlFor="excerpt">Extrait</Label>
         <Input id="excerpt" {...register('excerpt')} />
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="social_media_text">Texte réseaux sociaux</Label>
+        <Textarea
+          id="social_media_text"
+          {...register('social_media_text')}
+          placeholder="Texte court pour partager sur X, Instagram, TikTok..."
+          rows={3}
+          className="resize-none"
+        />
+        <div className="flex justify-between">
+          {errors.social_media_text && (
+            <p className="text-sm text-destructive">{errors.social_media_text.message}</p>
+          )}
+          <p className={`text-xs ml-auto ${(socialMediaText?.length ?? 0) > 280 ? 'text-destructive' : 'text-muted-foreground'}`}>
+            {socialMediaText?.length ?? 0} / 280
+          </p>
+        </div>
       </div>
 
       <div className="space-y-2">

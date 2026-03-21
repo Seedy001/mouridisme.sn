@@ -1,11 +1,11 @@
-# 🚀 Guide Complet de Déploiement — mouridisme.sn
+# 🚀 Guide Complet de Déploiement — mouridisme.info
 
 ## Architecture Cible
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                        UTILISATEURS                         │
-│                    (mouridisme.sn)                           │
+│                    (mouridisme.info)                           │
 └──────────────────────┬──────────────────────────────────────┘
                        │
                        ▼
@@ -24,7 +24,7 @@
 │ • Auth              │  │ • Images                            │
 │ • API REST          │  │ • Fichiers téléchargeables          │
 │ • RLS Policies      │  │                                     │
-│                     │  │ CDN : cdn.mouridisme.sn             │
+│                     │  │ CDN : cdn.mouridisme.info             │
 │ 0$/mois             │  │ ~1$/mois                            │
 └─────────────────────┘  └─────────────────────────────────────┘
 
@@ -77,7 +77,7 @@ Note les valeurs suivantes (tu en auras besoin) :
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://xxxxxx.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOi...
-NEXT_PUBLIC_S3_BUCKET_URL=https://cdn.mouridisme.sn  (à configurer plus tard)
+NEXT_PUBLIC_S3_BUCKET_URL=https://cdn.mouridisme.info  (à configurer plus tard)
 ```
 
 ---
@@ -143,8 +143,8 @@ Aller dans **Permissions** → **CORS configuration** :
     "AllowedHeaders": ["*"],
     "AllowedMethods": ["GET", "HEAD"],
     "AllowedOrigins": [
-      "https://mouridisme.sn",
-      "https://www.mouridisme.sn",
+      "https://mouridisme.info",
+      "https://www.mouridisme.info",
       "http://localhost:3000"
     ],
     "ExposeHeaders": [],
@@ -168,8 +168,8 @@ CloudFront va distribuer tes fichiers S3 rapidement partout dans le monde et te 
    - **Viewer protocol policy** : Redirect HTTP to HTTPS
    - **Cache policy** : `CachingOptimized`
    - **Price class** : Use only North America and Europe (moins cher, suffisant)
-   - **Alternate domain name (CNAME)** : `cdn.mouridisme.sn`
-   - **SSL Certificate** : Request a new certificate pour `cdn.mouridisme.sn`
+   - **Alternate domain name (CNAME)** : `cdn.mouridisme.info`
+   - **SSL Certificate** : Request a new certificate pour `cdn.mouridisme.info`
 3. Cliquer **Create distribution**
 
 ### 3.2 Configurer le DNS
@@ -177,7 +177,7 @@ CloudFront va distribuer tes fichiers S3 rapidement partout dans le monde et te 
 Chez ton registrar de domaine, ajouter un enregistrement CNAME :
 
 ```
-cdn.mouridisme.sn → dxxxxxxxx.cloudfront.net
+cdn.mouridisme.info → dxxxxxxxx.cloudfront.net
 ```
 
 ### 3.3 Tester
@@ -185,8 +185,8 @@ cdn.mouridisme.sn → dxxxxxxxx.cloudfront.net
 Après propagation DNS (~10 min), tes fichiers seront accessibles via :
 
 ```
-https://cdn.mouridisme.sn/images/khalifes/photo.jpg
-https://cdn.mouridisme.sn/khassidas/pdf/khassida-1.pdf
+https://cdn.mouridisme.info/images/khalifes/photo.jpg
+https://cdn.mouridisme.info/khassidas/pdf/khassida-1.pdf
 ```
 
 ---
@@ -199,7 +199,7 @@ Modifier `src/lib/constants.ts` :
 
 ```typescript
 // URL du CDN pour les fichiers statiques (images, PDFs)
-export const CDN_URL = process.env.NEXT_PUBLIC_S3_BUCKET_URL || 'https://cdn.mouridisme.sn';
+export const CDN_URL = process.env.NEXT_PUBLIC_S3_BUCKET_URL || 'https://cdn.mouridisme.info';
 
 // Helper pour construire les URLs des fichiers
 export const getMediaUrl = (path: string) => `${CDN_URL}/${path}`;
@@ -219,7 +219,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'cdn.mouridisme.sn',
+        hostname: 'cdn.mouridisme.info',
         pathname: '/images/**',
       },
       {
@@ -269,7 +269,7 @@ import Image from 'next/image';
 1. Aller sur **AWS Console** → **AWS Amplify** → **Create new app**
 2. Choisir **GitHub** comme source
 3. Autoriser AWS à accéder à ton compte GitHub
-4. Sélectionner le repo **Seedy001/mouridisme.sn**
+4. Sélectionner le repo **Seedy001/mouridisme.info**
 5. Sélectionner la branche **main**
 
 ### 5.2 Configurer le Build
@@ -284,7 +284,7 @@ Dans Amplify → **Environment variables** → ajouter :
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://xxxxxx.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `eyJhbGciOi...` |
-| `NEXT_PUBLIC_S3_BUCKET_URL` | `https://cdn.mouridisme.sn` |
+| `NEXT_PUBLIC_S3_BUCKET_URL` | `https://cdn.mouridisme.info` |
 
 ### 5.4 Lancer le déploiement
 
@@ -307,15 +307,15 @@ https://main.xxxxxxxxxx.amplifyapp.com
 
 ---
 
-## PARTIE 6 : Domaine Personnalisé (mouridisme.sn)
+## PARTIE 6 : Domaine Personnalisé (mouridisme.info)
 
 ### 6.1 Ajouter le domaine dans Amplify
 
 1. Amplify → **Domain management** → **Add domain**
-2. Entrer : `mouridisme.sn`
+2. Entrer : `mouridisme.info`
 3. Configurer les sous-domaines :
-   - `mouridisme.sn` → branche `main`
-   - `www.mouridisme.sn` → redirect vers `mouridisme.sn`
+   - `mouridisme.info` → branche `main`
+   - `www.mouridisme.info` → redirect vers `mouridisme.info`
 
 ### 6.2 Configurer les DNS chez ton registrar
 
@@ -324,12 +324,12 @@ Amplify te donnera des enregistrements DNS à ajouter. Typiquement :
 ```
 # Pour le domaine principal
 Type: CNAME
-Name: _xxxxxxxxxx.mouridisme.sn
+Name: _xxxxxxxxxx.mouridisme.info
 Value: _yyyyyyyyyy.acm-validations.aws
 
 # Pour le site
 Type: CNAME
-Name: mouridisme.sn (ou @)
+Name: mouridisme.info (ou @)
 Value: dxxxxxxxxxx.cloudfront.net
 
 # Pour www
@@ -344,14 +344,14 @@ Value: dxxxxxxxxxx.cloudfront.net
 
 ```
 # Site principal (Amplify)
-mouridisme.sn      → CNAME → Amplify CloudFront
-www.mouridisme.sn   → CNAME → Amplify CloudFront (redirect)
+mouridisme.info      → CNAME → Amplify CloudFront
+www.mouridisme.info   → CNAME → Amplify CloudFront (redirect)
 
 # CDN fichiers (S3 + CloudFront)
-cdn.mouridisme.sn   → CNAME → CloudFront distribution
+cdn.mouridisme.info   → CNAME → CloudFront distribution
 
 # Validation SSL
-_xxxxx.mouridisme.sn → CNAME → AWS ACM validation
+_xxxxx.mouridisme.info → CNAME → AWS ACM validation
 ```
 
 ---
@@ -380,7 +380,7 @@ UPDATE khalifes
 SET image_url = REPLACE(
   image_url,
   'https://xxxxxx.supabase.co/storage/v1/object/public/media/',
-  'https://cdn.mouridisme.sn/'
+  'https://cdn.mouridisme.info/'
 );
 
 -- Même chose pour les khassidas
@@ -388,7 +388,7 @@ UPDATE khassidas
 SET pdf_url = REPLACE(
   pdf_url,
   'https://xxxxxx.supabase.co/storage/v1/object/public/media/',
-  'https://cdn.mouridisme.sn/khassidas/pdf/'
+  'https://cdn.mouridisme.info/khassidas/pdf/'
 );
 ```
 
@@ -419,7 +419,7 @@ export async function GET() {
 }
 ```
 
-Puis configurer un cron gratuit (ex: **cron-job.org**) pour appeler `https://mouridisme.sn/api/keepalive` toutes les 48h.
+Puis configurer un cron gratuit (ex: **cron-job.org**) pour appeler `https://mouridisme.info/api/keepalive` toutes les 48h.
 
 ---
 
@@ -509,7 +509,7 @@ aws s3 ls s3://mouridisme-sn-media/khassidas/pdf/
 - [ ] Formulaire de contact envoie les données à Supabase
 - [ ] Mode sombre/clair fonctionne
 - [ ] Site responsive (tester mobile)
-- [ ] Domaine `mouridisme.sn` configuré
+- [ ] Domaine `mouridisme.info` configuré
 - [ ] SSL actif (HTTPS)
 - [ ] Alerte budget AWS configurée
 - [ ] Cron keepalive Supabase configuré
@@ -522,7 +522,7 @@ aws s3 ls s3://mouridisme-sn-media/khassidas/pdf/
 | AWS S3 | ~0.50$ |
 | AWS CloudFront | 0$ (100 GB gratuit à vie) |
 | Supabase | 0$ (Free Tier, pas de limite de temps) |
-| Domaine mouridisme.sn | ~10-15$/an |
+| Domaine mouridisme.info | ~10-15$/an |
 | **Total mensuel** | **~4-6$/mois** |
 | **Total annuel** | **~50-70$/an + domaine** |
 
@@ -552,5 +552,5 @@ aws cloudfront create-invalidation \
 
 ---
 
-*Guide créé pour le projet mouridisme.sn — Sidy Moustapha*
+*Guide créé pour le projet mouridisme.info — Sidy Moustapha*
 *Architecture : AWS Amplify + Supabase Free + AWS S3/CloudFront*

@@ -3,6 +3,7 @@
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
+import rehypeSlug from 'rehype-slug';
 import { useArticle, useRelatedArticles } from '@/hooks/useArticles';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -10,10 +11,11 @@ import { ArrowLeft, ArrowRight, Facebook, Twitter, Linkedin, Link as LinkIcon } 
 import { ArticleHero } from '@/components/articles/ArticleHero';
 import { ArticleCard } from '@/components/articles/ArticleCard';
 import { Badge } from '@/components/ui/badge';
+import type { Article } from '@/types/database';
 
-export default function ArticleDetailClient() {
+export default function ArticleDetailClient({ initialArticle }: { initialArticle?: Article | null }) {
   const { slug } = useParams<{ slug: string }>();
-  const { data: article, isLoading } = useArticle(slug);
+  const { data: article, isLoading } = useArticle(slug, initialArticle);
   const { data: relatedArticles } = useRelatedArticles(
     article?.id || '',
     article?.category_id || '',
@@ -97,7 +99,7 @@ export default function ArticleDetailClient() {
                  prose-blockquote:border-l-mouride-gold prose-blockquote:bg-muted/10 prose-blockquote:py-2 prose-blockquote:px-6
                  pb-12 border-b border-border"
             >
-              <ReactMarkdown>{article.content}</ReactMarkdown>
+              <ReactMarkdown rehypePlugins={[rehypeSlug]}>{article.content}</ReactMarkdown>
             </div>
 
             {/* Tags */}
