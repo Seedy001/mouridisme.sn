@@ -48,6 +48,7 @@ export const ADMIN_NAV_LINKS = [
     { href: '/admin/articles', label: 'Articles', icon: 'FileText' },
     { href: '/admin/khalifes', label: 'Khalifes', icon: 'Users' },
     { href: '/admin/evenements', label: 'Événements', icon: 'Calendar' },
+    { href: '/admin/khassidas', label: 'Khassidas', icon: 'BookOpen' },
     { href: '/admin/categories', label: 'Catégories', icon: 'Tags' },
     { href: '/admin/contacts', label: 'Messages', icon: 'Mail' },
 ];

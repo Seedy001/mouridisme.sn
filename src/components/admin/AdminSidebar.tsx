@@ -11,6 +11,7 @@ import {
   Calendar,
   Tags,
   Mail,
+  BookOpen,
 } from 'lucide-react';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -20,6 +21,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Calendar,
   Tags,
   Mail,
+  BookOpen,
 };
 
 export function AdminSidebar({ onNavigate }: { onNavigate?: () => void }) {

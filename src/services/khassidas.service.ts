@@ -43,6 +43,20 @@ export async function getKhassidaBySlug(slug: string): Promise<Khassida | null> 
     return data;
 }
 
+export async function getKhassidaById(id: string): Promise<Khassida | null> {
+    const { data, error } = await supabase
+        .from('khassidas')
+        .select('*')
+        .eq('id', id)
+        .single();
+
+    if (error) {
+        if (error.code === 'PGRST116') return null;
+        throw error;
+    }
+    return data;
+}
+
 // Admin functions
 export async function createKhassida(khassida: Partial<Khassida>): Promise<Khassida> {
     const { data, error } = await supabase

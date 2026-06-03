@@ -13,6 +13,18 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'images.unsplash.com',
       },
+      {
+        protocol: 'https',
+        hostname: '*.r2.dev',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.mouridisme.sn',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.mouridisme.info',
+      },
     ],
   },
   experimental: {

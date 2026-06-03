@@ -49,12 +49,20 @@ export function getReadingTime(content: string): number {
 }
 
 export function getImageUrl(path: string | null | undefined): string {
-  if (!path) return '/images/placeholder.jpg';
+  const cdnBase = process.env.NEXT_PUBLIC_CDN_URL?.replace(/\/$/, '') ?? '';
+  if (!path) return cdnBase ? `${cdnBase}/images/placeholder.jpg` : '/images/placeholder.jpg';
   // Chemins locaux (ex: /images/articles/photo.jpg)
   if (path.startsWith('/')) return path;
   // URLs externes
   if (path.startsWith('http')) return path;
-  // Fichiers Supabase Storage
+  // Fichiers stockés dans le CDN (Cloudflare R2 ou Supabase Storage de secours)
+  const cdnUrl = process.env.NEXT_PUBLIC_CDN_URL;
+  if (cdnUrl) {
+    // S'assurer qu'il n'y a pas de double slash si le cdnUrl se termine par '/'
+    const baseCdn = cdnUrl.endsWith('/') ? cdnUrl.slice(0, -1) : cdnUrl;
+    const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+    return `${baseCdn}/${cleanPath}`;
+  }
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   return `${supabaseUrl}/storage/v1/object/public/media/${path}`;
 }

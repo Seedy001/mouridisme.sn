@@ -60,3 +60,11 @@ export function useDeleteKhassida() {
         },
     });
 }
+
+export function useKhassidaById(id: string) {
+    return useQuery({
+        queryKey: ['admin', 'khassidas', id],
+        queryFn: () => khassidasService.getKhassidaById(id),
+        enabled: !!id,
+    });
+}
