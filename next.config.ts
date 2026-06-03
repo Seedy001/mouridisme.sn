@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: '*.r2.dev',
+        hostname: 'pub-b4a94d204d6c47d39c21940c73fb5b32.r2.dev',
       },
       {
         protocol: 'https',
