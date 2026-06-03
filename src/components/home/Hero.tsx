@@ -138,7 +138,7 @@ export function Hero() {
               {/* Main Image */}
               <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-background shadow-2xl shadow-mouride-green/10 ring-1 ring-border/50">
                 <Image
-                  src="/images/bamba01.jpeg"
+                  src="https://pub-b4a94d204d6c47d39c21940c73fb5b32.r2.dev/images/bamba01.jpeg"
                   alt="Cheikh Ahmadou Bamba"
                   fill
                   className="object-cover hover:scale-105 transition-transform duration-700 ease-out"

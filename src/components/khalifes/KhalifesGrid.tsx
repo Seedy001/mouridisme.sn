@@ -63,7 +63,7 @@ export function KhalifesGrid() {
                   {/* Image side */}
                   <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[360px] overflow-hidden bg-muted">
                     <Image
-                      src={founder.photo || '/images/placeholder-khalife.png'}
+                      src={founder.photo || 'https://pub-b4a94d204d6c47d39c21940c73fb5b32.r2.dev/images/placeholder-khalife.png'}
                       alt={founder.name}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
@@ -129,7 +129,7 @@ export function KhalifesGrid() {
                     {/* Image */}
                     <div className="relative aspect-[3/4] overflow-hidden bg-muted">
                       <Image
-                        src={khalife.photo || '/images/placeholder-khalife.png'}
+                        src={khalife.photo || 'https://pub-b4a94d204d6c47d39c21940c73fb5b32.r2.dev/images/placeholder-khalife.png'}
                         alt={khalife.name}
                         fill
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"

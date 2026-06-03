@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
     name: 'Mouridisme.info',
     description: 'Le portail officiel du Mouridisme - Découvrez l\'histoire, les enseignements et la spiritualité de la confrérie mouride fondée par Cheikh Ahmadou Bamba.',
     url: 'https://mouridisme.info',
-    ogImage: '/images/bamba01.jpeg',
+    ogImage: 'https://pub-b4a94d204d6c47d39c21940c73fb5b32.r2.dev/images/bamba01.jpeg',
     keywords: [
         'mouridisme',
         'mouride',

@@ -104,7 +104,7 @@ export function KhalifeDetail({ slug }: KhalifeDetailProps) {
               {/* Photo */}
               <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-muted border border-border/50 shadow-lg">
                 <Image
-                  src={khalife.photo || '/images/placeholder-khalife.png'}
+                  src={khalife.photo || 'https://pub-b4a94d204d6c47d39c21940c73fb5b32.r2.dev/images/placeholder-khalife.png'}
                   alt={khalife.full_name || khalife.name}
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"

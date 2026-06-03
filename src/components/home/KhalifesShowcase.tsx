@@ -79,7 +79,7 @@ export function KhalifesShowcase() {
                   <div
                     className="absolute inset-0 bg-cover bg-center transition-transform duration-500 ease-out group-hover:scale-105"
                     style={{
-                      backgroundImage: `url(${khalife.photo || '/images/placeholder-khalife.png'})`,
+                      backgroundImage: `url(${khalife.photo || 'https://pub-b4a94d204d6c47d39c21940c73fb5b32.r2.dev/images/placeholder-khalife.png'})`,
                       backgroundColor: '#094338',
                     }}
                   />
